@@ -11,7 +11,7 @@ class Head(nn.Module):
         self.key = nn.Linear(n_embed, n_head, bias=False)
         self.value = nn.Linear(n_embed, n_head, bias=False)
 
-        self.n_embed = 0.5
+        self.n_embed = n_embed
 
         self.register_buffer("mask", torch.tril(torch.ones(block_size, block_size)))
 
