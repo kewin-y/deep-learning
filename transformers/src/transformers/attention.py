@@ -49,8 +49,8 @@ class MultiHeadAttention(nn.Module):
         self.num_heads = num_heads
         self.block_size = seq
 
-        self.proj = nn.Linear(embed_dim, 3 * num_heads, bias=bias)
-        self.output_proj = nn.Linear(embed_dim, 3 * num_heads, bias=bias)
+        self.proj = nn.Linear(embed_dim, 3 * embed_dim, bias=bias)
+        self.output_proj = nn.Linear(embed_dim, 3 * embed_dim, bias=bias)
 
         self.register_buffer("bias", torch.tril(torch.ones(seq)))
 
